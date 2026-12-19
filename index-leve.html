@@ -26,7 +26,7 @@ h1{font-size:clamp(1.8rem,7.6vw,3.1rem)}
 h2{font-size:clamp(1.55rem,6vw,2.4rem);text-align:center}
 h3{font-size:1.2rem}
 .wrap{width:min(1080px,100% - 32px);margin-inline:auto}
-section{padding:44px 0;content-visibility:auto;contain-intrinsic-size:auto 700px}
+section{padding:44px 0;}
 .skip{position:absolute;left:-999px;background:#fff;padding:10px 16px;z-index:99}.skip:focus{left:8px;top:8px}
 .eyebrow{display:inline-block;background:#fff;color:var(--lilac-d);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:99px;box-shadow:0 3px 10px rgba(120,80,110,.1)}
 .sub{color:var(--muted);text-align:center;max-width:620px;margin:12px auto 0}
@@ -38,7 +38,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--lilac-d);outline-o
 .note{font-size:.95rem;color:var(--muted);margin-top:12px}
 
 /* HERO */
-.hero{background:radial-gradient(circle at 85% 10%,#e9ddf8 0,transparent 45%),linear-gradient(160deg,#fde9f1,#f4ecfb 60%,#fbf2e8);padding:22px 0 36px;content-visibility:visible}
+.hero{background:radial-gradient(circle at 85% 10%,#e9ddf8 0,transparent 45%),linear-gradient(160deg,#fde9f1,#f4ecfb 60%,#fbf2e8);padding:22px 0 36px}
 .hero-grid{display:grid;gap:18px;grid-template-areas:"copy" "media" "buy";justify-items:center;text-align:center}
 .hero-copy{grid-area:copy}.hero-media{grid-area:media}.hero-buy{grid-area:buy;width:100%}
 .hero h1{margin:14px 0 10px}.hero h1 em{font-style:normal;color:var(--rose-xd)}
@@ -72,11 +72,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--lilac-d);outline-o
 /* BÔNUS */
 .bonus{background:#fff}
 .bonus-grid{display:grid;gap:18px;margin-top:28px}
-.bonus-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#fff,#fbf6fe);border-radius:var(--r);padding:18px 18px 24px;box-shadow:var(--sh);border:1px solid #eadff3;transition:transform .25s,box-shadow .25s}
+.bonus-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#fff,#fbf6fe);border-radius:var(--r);padding:18px 18px 24px;box-shadow:var(--sh);border:1px solid #eadff3;transition:transform .25s,box-shadow .25s}
 .bonus-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(120,80,110,.2)}
-.bcover{position:relative;width:min(100%,270px);margin-bottom:16px}
+.bcover{position:static;width:min(100%,270px);margin-bottom:16px}
 .bcover img{border-radius:16px;box-shadow:0 10px 24px rgba(90,31,78,.22);width:100%}
-.inc{position:absolute;top:10px;left:10px;background:var(--ok);color:#fff;font-weight:800;font-size:.78rem;padding:4px 11px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.inc{position:absolute;top:-12px;left:16px;z-index:2;background:var(--ok);color:#fff;font-weight:800;font-size:.78rem;padding:4px 11px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
 .bonus-card h3{color:var(--plum);margin-bottom:6px}
 .bonus-card p{color:var(--muted);font-size:1rem}
 .free-pill{display:table;margin:0 auto 12px;background:var(--rose-d);color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 16px;border-radius:99px}
@@ -163,6 +163,15 @@ footer{background:var(--ink);color:#d9cfd8;text-align:center;padding:30px 20px 1
 .sticky .btn{width:auto;flex:1;min-height:52px;font-size:1rem;padding:12px 14px}
 .proof-grid figure{flex:0 0 88%}
 @media (min-width:760px){.pv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:860px;margin:32px auto 0;overflow:visible;padding:0}.pv{flex:none}}
+@media (min-width:760px){
+  .sticky{display:none!important}
+  .pains{grid-template-columns:repeat(5,1fr);gap:14px}
+  .pain{padding:22px 12px;font-size:.98rem}
+  .pain i{flex:none;width:52px;height:52px}
+  .bonus-grid{grid-template-columns:repeat(2,1fr);gap:28px;max-width:860px;margin-inline:auto}
+  .bcover{width:min(100%,300px)}
+}
+@media (min-width:1040px){.bonus-grid{grid-template-columns:repeat(2,1fr);max-width:860px}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -196,7 +205,6 @@ fbq('init','1183428067754849');fbq('track','PageView');
         <li>Tudo digital, para abrir no celular</li>
       </ul>
       <a href="#oferta" class="btn buy">Quero o Kit da Mamãe</a>
-      <a class="link" href="#bonus">Ver o que vem no kit ↓</a>
     </div>
   </div>
 </header>
@@ -335,7 +343,7 @@ fbq('init','1183428067754849');fbq('track','PageView');
 
 <script>
 /* ===== CONFIGURAÇÃO: cole aqui o link do checkout (uma única vez) ===== */
-const CHECKOUT = "";
+const CHECKOUT = "https://pay.cakto.com.br/v6f9rtw_1501779";
 /* ====================================================== */
 document.documentElement.classList.add('js');
 document.getElementById('year').textContent=new Date().getFullYear();
