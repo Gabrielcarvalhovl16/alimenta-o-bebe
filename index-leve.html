@@ -347,7 +347,11 @@ const CHECKOUT = "https://pay.cakto.com.br/v6f9rtw_1501779";
 /* ====================================================== */
 document.documentElement.classList.add('js');
 document.getElementById('year').textContent=new Date().getFullYear();
-document.querySelectorAll('a.buy').forEach(a=>{if(CHECKOUT){a.href=CHECKOUT;a.rel="noopener"}else{a.href="#oferta"}});
+/* UTMs do anúncio: guarda e repassa ao checkout */
+const UTM_KEYS=['utm_source','utm_campaign','utm_medium','utm_content','utm_term'];
+const UTMS=(()=>{const p=new URLSearchParams(location.search),o={};UTM_KEYS.forEach(k=>{let v=p.get(k);try{if(v)sessionStorage.setItem(k,v);else v=sessionStorage.getItem(k)}catch(e){}if(v)o[k]=v});return o})();
+const withUtms=u=>{try{const x=new URL(u);Object.keys(UTMS).forEach(k=>x.searchParams.set(k,UTMS[k]));return x.toString()}catch(e){return u}};
+document.querySelectorAll('a.buy').forEach(a=>{if(CHECKOUT){a.href=withUtms(CHECKOUT);a.rel="noopener"}else{a.href="#oferta"}});
 /* Meta Pixel: clique em qualquer botão de compra */
 document.querySelectorAll('a.buy').forEach(a=>a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{value:7.9,currency:'BRL',content_name:'Kit da Mamãe'})}));
 
